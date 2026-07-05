@@ -1,0 +1,9 @@
+﻿数据表,数据内容,来源网站,来源链接,采集日期,来源,说明
+stock_universe.csv,候选股票池和当前截面行情,东方财富行情中心,https://quote.eastmoney.com/center/gridlist.html#hs_a_board,2026-07-05,,
+daily_price.csv,历史日K线,东方财富历史K线接口；缺失股票由新浪财经历史K线接口补齐,https://push2his.eastmoney.com/api/qt/stock/kline/get ; https://quotes.sina.cn/,2026-07-05,,
+quarter_backtest.csv,上一季度行情因子选股、下一季度持有收益,由本地脚本按公开行情数据计算,work/build_rolling_quarter_backtest.py,2026-07-05,,
+quarter_portfolio.csv / quarter_backtest.csv,上一季度动量排名选股、下一季度等权持有回测,由本地脚本按公开历史K线计算,work/build_top_momentum_backtest.py,2026-07-05,,
+formal_display_period,网页正式展示区间为2023Q2-2025Q4；2026Q1-Q3原始数据不纳入正式回测展示,本地清洗规则,work/filter_app_to_completed_quarters.py,2026-07-05,,
+excluded_extreme_returns.csv,正式回测剔除绝对季度收益超过100%的记录，避免未复核复权/除权口径影响结果,本地数据审计规则,work/build_robust_momentum_backtest.py,2026-07-05,,
+策略风险控制,,,,,本地固定规则计算,每季度先剔除上一季度涨幅达到50%的过热标的，再按动量排名选前5只等权持有下一季度。
+策略风险控制,,,,,本地固定规则计算,每季度先剔除上一季度涨幅达到55%的过热标的，再按动量排名选前5只等权持有下一季度。
